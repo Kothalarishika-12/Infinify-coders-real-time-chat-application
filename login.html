@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body{
+    background:#0b141a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+}
+
+.box{
+    background:#202c33;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+    color:white;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#2a3942;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#25D366;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Welcome to Chat</h2>
+
+    <input type="text" placeholder="Mobile Number">
+    <input type="password" placeholder="Password">
+
+    <!-- LOGIN CLICK -->
+    <button onclick="goChat()">Login</button>
+
+</div>
+
+<script>
+function goChat(){
+    // directly open chat page
+    window.location.href = "chat.html";
+}
+</script>
+
+</body>
+</html>
+<script>
+  <button onclick="login()">Login</button>
+
+<script>
+function login(){
+    window.location.href = "index.html";
+}
+</script>
