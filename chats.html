@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chat</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#111b21;
+    color:white;
+}
+
+.header{
+    background:#202c33;
+    padding:15px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.chat-box{
+    height:80vh;
+    overflow-y:auto;
+    padding:10px;
+}
+
+.msg{
+    padding:10px;
+    margin:8px;
+    border-radius:10px;
+    width:fit-content;
+    max-width:70%;
+}
+
+.me{
+    background:#25D366;
+    margin-left:auto;
+    color:black;
+}
+
+.other{
+    background:#2a3942;
+    margin-right:auto;
+}
+
+.input-box{
+    display:flex;
+    padding:10px;
+    background:#202c33;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    background:#2a3942;
+    color:white;
+}
+
+button{
+    margin-left:10px;
+    padding:12px 15px;
+    border:none;
+    border-radius:8px;
+    background:#25D366;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header" id="header">Chat</div>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="input-box">
+    <input id="msg" placeholder="Type message...">
+    <button onclick="send()">Send</button>
+</div>
+
+<script>
+// get selected user from home page
+let user = localStorage.getItem("chatUser") || "User";
+
+document.getElementById("header").innerText = "Chat with " + user;
+
+function send(){
+    let msg = document.getElementById("msg").value;
+
+    if(msg === "") return;
+
+    addMessage(msg, "me");
+
+    document.getElementById("msg").value = "";
+
+    // AUTO REPLY (DEMO)
+    setTimeout(() => {
+        addMessage(getReply(msg), "other");
+    }, 800);
+}
+
+function addMessage(text, type){
+    let div = document.createElement("div");
+    div.classList.add("msg", type);
+    div.innerText = text;
+
+    document.getElementById("chatBox").appendChild(div);
+
+    // auto scroll
+    document.getElementById("chatBox").scrollTop =
+        document.getElementById("chatBox").scrollHeight;
+}
+
+function getReply(msg){
+    msg = msg.toLowerCase();
+
+    if(msg.includes("hi")) return "Hello 👋";
+    if(msg.includes("how are you")) return "I'm fine 😊";
+    if(msg.includes("ravi")) return "Yes, I'm here 👍";
+
+    return "Ok 👍";
+}
+</script>
+
+</body>
+</html>
