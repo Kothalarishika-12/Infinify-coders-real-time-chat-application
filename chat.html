@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chat</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#111b21;
+    color:white;
+}
+
+.chat-box{
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    background:#202c33;
+    padding:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.messages{
+    flex:1;
+    padding:10px;
+    overflow-y:auto;
+}
+
+.msg{
+    padding:10px;
+    margin:8px;
+    border-radius:10px;
+    max-width:70%;
+}
+
+.me{
+    background:#25D366;
+    margin-left:auto;
+    color:black;
+}
+
+.bot{
+    background:#2a3942;
+    margin-right:auto;
+}
+
+.input-box{
+    display:flex;
+    padding:10px;
+    background:#202c33;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#2a3942;
+    color:white;
+}
+
+button{
+    margin-left:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#25D366;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-box">
+
+    <div class="header">💬 Chat App</div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-box">
+        <input id="input" placeholder="Type message...">
+        <button onclick="send()">Send</button>
+    </div>
+
+</div>
+
+<script>
+function send(){
+    let input = document.getElementById("input");
+    let msg = input.value;
+
+    if(msg === "") return;
+
+    // user message
+    addMessage(msg, "me");
+
+    input.value = "";
+
+    // bot reply after 1 sec
+    setTimeout(() => {
+        addMessage(getReply(msg), "bot");
+    }, 1000);
+}
+
+function addMessage(text, type){
+    let div = document.createElement("div");
+    div.classList.add("msg");
+    div.classList.add(type);
+    div.innerText = text;
+
+    document.getElementById("messages").appendChild(div);
+}
+
+function getReply(msg){
+    msg = msg.toLowerCase();
+
+    if(msg.includes("hi")) return "Hello 👋";
+    if(msg.includes("how are you")) return "I'm fine 😊";
+    if(msg.includes("name")) return "I'm ChatBot 🤖";
+    
+    return "Ok 👍";
+}
+</script>
+
+</body>
+</html>
